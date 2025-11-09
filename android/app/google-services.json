@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "737542831979",
+    "project_id": "laundry-admin-752da",
+    "storage_bucket": "laundry-admin-752da.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:737542831979:android:57cf2520c476445c21962e",
+        "android_client_info": {
+          "package_name": "com.surajkannujiya.laundry_admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBR2nvHuVACiNaZ9vhVaN7Hofj_EV8zQVo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

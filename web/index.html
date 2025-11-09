@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Laundry Admin Panel">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="laundry_admin_flutter">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Laundry Admin</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<!-- ✅ Initialize Firebase (without requesting token here) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getMessaging, onMessage } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-messaging.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAHJzs3Ra6ZftpH5TlymL4zQzi-sUJfmhU",
+    authDomain: "laundry-admin-752da.firebaseapp.com",
+    projectId: "laundry-admin-752da",
+    storageBucket: "laundry-admin-752da.firebasestorage.app",
+    messagingSenderId: "737542831979",
+    appId: "1:737542831979:web:5436d694fd4482c321962e",
+    measurementId: "G-9PCQ3DVQ6X"
+  };
+
+  // ✅ Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const messaging = getMessaging(app);
+
+  // ✅ Foreground messages (no token generation here)
+  onMessage(messaging, (payload) => {
+    console.log("📢 Foreground message received:", payload);
+
+    // Optional: show simple browser notification
+    if (Notification.permission === "granted" && payload.notification) {
+      new Notification(payload.notification.title || "New Message", {
+        body: payload.notification.body || "",
+        icon: "/icons/Icon-192.png",
+      });
+    }
+  });
+</script>
+
+<!-- ✅ Register Firebase Service Worker -->
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/firebase-messaging-sw.js')
+      .then((registration) => {
+        console.log('✅ Service Worker registered with scope:', registration.scope);
+      })
+      .catch((err) => {
+        console.error('❌ Service Worker registration failed:', err);
+      });
+  }
+</script>
+
+<!-- ✅ Flutter bootstrap -->
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
